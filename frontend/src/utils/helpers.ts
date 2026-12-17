@@ -29,7 +29,7 @@ import { MutationResult } from "../types/mutation.types";
 /* Reusable Fetch Helper */
 export async function fetchWrapper<T>(
   url: string,
-  options: RequestInit = {}
+  options: RequestInit = {},
 ): Promise<T> {
   try {
     const res = await fetch(url, options);
@@ -44,7 +44,6 @@ export async function fetchWrapper<T>(
   } catch (error) {
     const errorMsg = errorMessage(error);
 
-    console.log("api call error fetchWrapper", errorMsg);
     throw errorMsg;
   }
 }
@@ -69,10 +68,10 @@ export function formatCategoryLabel(categoryLabel: string): string {
 //Filters a list of feedback entries based on the specified category
 export function filterFeedbackByCategory(
   feedbackList: SuggestionFeedback[],
-  category: string
+  category: string,
 ): SuggestionFeedback[] {
   return feedbackList.filter(
-    (feedbackEntry) => feedbackEntry.category === category
+    (feedbackEntry) => feedbackEntry.category === category,
   );
 }
 
@@ -80,7 +79,7 @@ export function filterFeedbackByCategory(
 export function sortFeedbackList(
   list: SuggestionFeedback[],
   category: string,
-  sortByOption: string
+  sortByOption: string,
 ): SuggestionFeedback[] {
   const feedbackList =
     category === "all" ? list : filterFeedbackByCategory(list, category);
@@ -115,7 +114,7 @@ export async function postCommentOrReply(
   // accessToken: string,
   content: string,
   submissionData: SubmissionDataType,
-  actionType: "addComment"
+  actionType: "addComment",
 ): Promise<ActionResult | ActionResult<NewCommentOrReply>> {
   const {
     author,
@@ -144,7 +143,7 @@ export async function postCommentOrReply(
   //Submit new comment and return a standardized result: success(if submission succeeds), or failure (if it fails)
   const result = await performActionSubmission<NewCommentOrReply>(
     actionType,
-    () => submitComment(comment)
+    () => submitComment(comment),
   );
 
   return result;
@@ -180,22 +179,22 @@ export function buildCommentHierarchy(comments: CommentListType) {
 //Factory function that creates the result object of an action function
 export function createActionResult(
   outcome: "validationError",
-  data: ValidationErrorResult
+  data: ValidationErrorResult,
 ): ActionResult<null>;
 
 export function createActionResult(
   outcome: "failure",
-  data: FailureResult
+  data: FailureResult,
 ): ActionResult<null>;
 
 export function createActionResult<TPayload>(
   outcome: "success",
-  data: SuccessResult<TPayload>
+  data: SuccessResult<TPayload>,
 ): ActionResult<TPayload>;
 
 export function createActionResult<TPayload>(
   outcome: SubmissionOutcome,
-  data: SuccessResult<TPayload> | FailureResult | ValidationErrorResult
+  data: SuccessResult<TPayload> | FailureResult | ValidationErrorResult,
 ): ActionResult<TPayload> {
   const base = {
     actionType: data.actionType,
@@ -250,7 +249,7 @@ export function handleOptionChange(
   setSearchParams: SetURLSearchParams,
   paramName: string,
   defaultOption: string,
-  currentQueryParamValue: string
+  currentQueryParamValue: string,
 ): void {
   setSearchParams((prevParams) => {
     const params = new URLSearchParams(prevParams);
@@ -316,7 +315,7 @@ export function getValidationErrors<T>(formValues: T): FeedbackFormErrors {
 /* Helper functions that handles validation errors - returns a standardized action result: validationErrors*/
 export function handleValidationErrors<FormValuesType>(
   actionType: ActionType,
-  formValues: FormValuesType
+  formValues: FormValuesType,
 ): ActionResult | null {
   const validationErrors = getValidationErrors<FormValuesType>(formValues);
 
@@ -334,7 +333,7 @@ export function handleValidationErrors<FormValuesType>(
 //Submits some form data and return a standardized result
 export async function performActionSubmission<TPayload>(
   actionType: ActionType,
-  submitForm: () => Promise<MutationResult<TPayload>>
+  submitForm: () => Promise<MutationResult<TPayload>>,
 ): Promise<ActionResult | ActionResult<TPayload>> {
   const submissionResult = await submitForm();
 
@@ -356,7 +355,7 @@ export async function performActionSubmission<TPayload>(
 //////////////////////////////////////
 //Func groups feedback by status
 export function groupFeedbackByStatus(
-  feedbackList: Feedback[]
+  feedbackList: Feedback[],
 ): FeedbackGroupedByStatus {
   const feedbackGroupedByStatus: FeedbackGroupedByStatus = {
     suggestion: [],
@@ -386,7 +385,7 @@ export function groupFeedbackByStatus(
 
       return acc;
     },
-    feedbackGroupedByStatus
+    feedbackGroupedByStatus,
   );
 
   return result;
@@ -396,7 +395,7 @@ export function groupFeedbackByStatus(
 //Form Dirty State
 
 function createFieldTrackers<Type>(
-  initialFormValues: Type
+  initialFormValues: Type,
 ): Record<keyof Type, FieldValueTracker> {
   const tracker = {} as Record<keyof Type, FieldValueTracker>;
 
@@ -414,14 +413,14 @@ function createFieldTrackers<Type>(
 
 //Track Form Dirty State Custom Hook
 export function useFormChangeTracker<Type extends Record<string, string>>(
-  initialValues: Type
+  initialValues: Type,
 ) {
   const formValues = useRef(createFieldTrackers(initialValues));
   const [isFormDirty, setIsDirty1] = useState(false);
 
   function handleFieldChange<K extends Extract<keyof Type, string>>(
     fieldName: K,
-    fieldValue: Type[K]
+    fieldValue: Type[K],
   ): void {
     const fieldTracker = formValues.current[fieldName];
 
@@ -455,7 +454,7 @@ export function useFormChangeTracker<Type extends Record<string, string>>(
 // upvotes
 
 export function formatFeedbackForUI(
-  feedbackList: FeedbackWithStatusRaw[]
+  feedbackList: FeedbackWithStatusRaw[],
 ): Feedback[] {
   return feedbackList.map((feedback) => {
     const upvoteCountCurrentUser = feedback.upvotesByCurrentUser[0].count ?? 0;

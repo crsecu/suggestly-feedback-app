@@ -20,7 +20,7 @@ export async function fetchWrapperSBAuth<T>(
   endpoint: string,
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
   headers: HeadersInit,
-  body?: BodyInit
+  body?: BodyInit,
 ): Promise<T> {
   const reqMethod = method === "GET" ? undefined : method;
 
@@ -45,7 +45,6 @@ export async function fetchWrapperSBAuth<T>(
     return data;
   } catch (error) {
     const errorMsg = errorMessage(error);
-    console.log("api call error fetchWrapperSBAuth", errorMsg);
     throw errorMsg;
   }
 }
@@ -77,7 +76,7 @@ export function getStoredAuthTokens(): AuthTokens | null {
 //Authenticate user
 export async function authenticateUser(
   accessToken: string,
-  credentials: LoginUserCredentials
+  credentials: LoginUserCredentials,
 ): Promise<
   MutationResult<{
     accessToken: string;
@@ -97,7 +96,7 @@ export async function authenticateUser(
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      userCredentialsJSON
+      userCredentialsJSON,
     );
 
     saveUserLocalStorage(authenticatedUser);
@@ -117,7 +116,7 @@ export async function authenticateUser(
 
 //refresh session
 export async function refreshSession(
-  refresh_token: string
+  refresh_token: string,
 ): Promise<SessionSB> {
   const refreshTokenJSON = JSON.stringify({ refresh_token });
 
@@ -130,7 +129,7 @@ export async function refreshSession(
       "Content-Type": "application/json",
       Accept: "application/json",
     },
-    refreshTokenJSON
+    refreshTokenJSON,
   );
 
   return res;
@@ -179,7 +178,7 @@ export async function getUserProfileInfo(access_token: string) {
         apikey: API_KEY,
         Authorization: `Bearer ${access_token}`,
         Accept: "application/vnd.pgrst.object+json",
-      }
+      },
     );
 
     return userProfile;

@@ -13,7 +13,7 @@ import { API_URL, API_KEY, HEADERS } from "./apiFeedback";
 //create new user API call
 export async function signupUser(
   accessToken: string,
-  userCredentials: LoginUserCredentials
+  userCredentials: LoginUserCredentials,
 ): Promise<MutationResult<UserSB>> {
   const JSONRequestBody = JSON.stringify({
     ...userCredentials,
@@ -32,12 +32,11 @@ export async function signupUser(
         accept: "application/json",
         "Content-Type": "application/json",
       },
-      JSONRequestBody
+      JSONRequestBody,
     );
 
     return { success: true, payload: data };
   } catch (err) {
-    console.log("SIGNUP form error", err);
     return { success: false, error: err };
   }
 }
@@ -55,7 +54,7 @@ export async function checkUserSignupConflicts(email: string) {
           Accept: "application/vnd.pgrst.object+json",
         },
         body: JSON.stringify({ emailInput: email }),
-      }
+      },
     );
 
     if (userIdentifierData.emailTaken) {
@@ -72,14 +71,14 @@ export async function checkUserSignupConflicts(email: string) {
 
     return false;
   } catch (err) {
-    console.log("checking user identifier availability ERROR", err);
+    console.error(err);
   }
 }
 
 //create new user profile
 export async function createUserProfile(
   accessToken: string,
-  profileData: NewUserProfile
+  profileData: NewUserProfile,
 ): Promise<MutationResult<UserProfile>> {
   const jsonProfileData = JSON.stringify(profileData);
 
@@ -94,7 +93,7 @@ export async function createUserProfile(
           Authorization: `Bearer ${accessToken}`,
         },
         body: jsonProfileData,
-      }
+      },
     );
 
     return { success: true, payload: userProfile };

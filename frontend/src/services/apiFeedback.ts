@@ -38,20 +38,20 @@ export async function fetchAndGroupFeedback(
   // eslint-disable-next-line no-unused-vars
   access_token: string,
   userId: string,
-  pageContext: "feedbackBoard"
+  pageContext: "feedbackBoard",
 ): Promise<FeedbackGroupedByStatus>;
 
 export async function fetchAndGroupFeedback(
   // eslint-disable-next-line no-unused-vars
   access_token: string,
   userId: string,
-  pageContext: "developmentRoadmap"
+  pageContext: "developmentRoadmap",
 ): Promise<RoadmapFeedbackGroupedByStatus>;
 
 export async function fetchAndGroupFeedback(
   access_token: string,
   userId: string,
-  pageContext: "feedbackBoard" | "developmentRoadmap"
+  pageContext: "feedbackBoard" | "developmentRoadmap",
 ): Promise<FeedbackGroupedByStatus | RoadmapFeedbackGroupedByStatus> {
   const queryCondition =
     pageContext === "feedbackBoard"
@@ -65,7 +65,7 @@ export async function fetchAndGroupFeedback(
         ...HEADERS.read,
         Authorization: `Bearer ${access_token}`,
       },
-    }
+    },
   );
   const feedbackList = formatFeedbackForUI(feedbackListRaw);
 
@@ -85,7 +85,7 @@ export async function fetchAndGroupFeedback(
 export async function fetchFeedbackById(
   access_token: string,
   userId: string,
-  feedbackId: string
+  feedbackId: string,
 ): Promise<FeedbackWithStatusRaw> {
   return fetchWrapper<FeedbackWithStatusRaw>(
     `${API_URL}/productRequests?id=eq.${feedbackId}&select=*,upvotes:feedbackUpvotes(count),upvotesByCurrentUser:feedbackUpvotes(count)&upvotesByCurrentUser.userId=eq.${userId}`,
@@ -95,14 +95,14 @@ export async function fetchFeedbackById(
         Accept: "application / vnd.pgrst.object + json",
         Authorization: `Bearer ${access_token}`,
       },
-    }
+    },
   );
 }
 
 /* Submit new feedback */
 export async function submitFeedback(
   accessToken: string,
-  feedback: NewFeedback
+  feedback: NewFeedback,
 ): Promise<MutationResult<SuggestionFeedback>> {
   try {
     const data = await fetchWrapper<SuggestionFeedback>(
@@ -114,7 +114,7 @@ export async function submitFeedback(
           ...HEADERS.writeObject,
           Authorization: `Bearer ${accessToken}`,
         },
-      }
+      },
     );
     return { success: true, payload: data };
   } catch (err) {
@@ -127,7 +127,7 @@ export async function submitFeedback(
 export async function editFeedback(
   accessToken: string,
   feedbackId: string,
-  editedFeedback: EditFeedbackFormValues
+  editedFeedback: EditFeedbackFormValues,
 ): Promise<MutationResult<EditFeedbackFormValues>> {
   try {
     const data = await fetchWrapper<Feedback>(
@@ -136,7 +136,7 @@ export async function editFeedback(
         method: "PATCH",
         body: JSON.stringify(editedFeedback),
         headers: { ...HEADERS.write, Authorization: `Bearer ${accessToken}` },
-      }
+      },
     );
 
     const { title, category, status, description } = data;
@@ -151,7 +151,7 @@ export async function editFeedback(
 /* Delete feedback entry */
 export async function deleteFeedback(
   accessToken: string,
-  feedbackId: string
+  feedbackId: string,
 ): Promise<Feedback> {
   return fetchWrapper<Feedback>(
     `${API_URL}/productRequests?id=eq.${feedbackId}`,
@@ -162,7 +162,7 @@ export async function deleteFeedback(
         Prefer: "return=representation",
         Authorization: `Bearer ${accessToken}`,
       },
-    }
+    },
   );
 }
 
@@ -170,7 +170,7 @@ export async function deleteFeedback(
 export async function persistFeedbackVote(
   feedbackId: string,
   accessToken: string,
-  userAuthId: string
+  userAuthId: string,
 ) {
   try {
     const res = await fetch(`${API_URL}/feedbackUpvotes`, {
@@ -185,7 +185,7 @@ export async function persistFeedbackVote(
         {
           method: "DELETE",
           headers: { ...HEADERS.write, Authorization: `Bearer ${accessToken}` },
-        }
+        },
       );
 
       return "unvoted";
