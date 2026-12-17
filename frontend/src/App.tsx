@@ -42,15 +42,7 @@ const router = createBrowserRouter([
     element: <LoginPage />,
     loader: loginLoader,
     action: loginUserAction,
-    shouldRevalidate: ({ currentUrl, nextUrl, defaultShouldRevalidate }) => {
-      console.log(
-        "LOGIN, current route",
-        currentUrl,
-        "LOGIN, next route",
-        nextUrl,
-        "LOGIN, default revalidator:",
-        defaultShouldRevalidate
-      );
+    shouldRevalidate: ({ defaultShouldRevalidate }) => {
       return defaultShouldRevalidate;
     },
 
@@ -68,15 +60,7 @@ const router = createBrowserRouter([
     path: "/",
     element: <AuthGuard />,
     loader: authGuardLoader,
-    shouldRevalidate: ({ currentUrl, nextUrl, defaultShouldRevalidate }) => {
-      console.log(
-        "AUTHGUARD, current route",
-        currentUrl,
-        "AUTHGUARD, next route",
-        nextUrl,
-        "AUTHGUARD, default revalidator",
-        defaultShouldRevalidate
-      );
+    shouldRevalidate: ({ defaultShouldRevalidate }) => {
       return defaultShouldRevalidate;
     },
   },
@@ -97,12 +81,8 @@ const router = createBrowserRouter([
           actionResult,
           defaultShouldRevalidate,
         }) => {
-          console.log("current", currentUrl);
-          console.log("next", nextUrl);
-
           /*  Prevent revalidation if only search params change in the URL */
           if (currentUrl.search !== nextUrl.search) {
-            console.log("Skipping revalidation: only search params changed");
             return false;
           }
 
@@ -111,10 +91,6 @@ const router = createBrowserRouter([
             currentUrl.pathname === "/" &&
             nextUrl.pathname === "/createFeedback"
           ) {
-            console.log(
-              'Preventing revalidation when navigation to "/createFeedback"'
-            );
-
             return false;
           }
 
@@ -122,10 +98,7 @@ const router = createBrowserRouter([
           if (actionResult?.submissionOutcome !== "success") {
             return false;
           }
-          console.log(
-            "this is default loader revalidation",
-            defaultShouldRevalidate
-          );
+
           return defaultShouldRevalidate;
         },
         children: [
@@ -175,7 +148,6 @@ const router = createBrowserRouter([
         }) => {
           //prevent revalidation when canceling edit feedback
           if (currentUrl.pathname === nextUrl.pathname && !actionResult) {
-            console.log("I SHOULD PREVENT NOW");
             return false;
           }
 
@@ -186,7 +158,6 @@ const router = createBrowserRouter([
             formMethod === "patch" &&
             actionResult?.submissionOutcome !== "success"
           ) {
-            console.log("Revalidation prevented: EDIT FEEDBACK FAILED");
             return false;
           }
 
